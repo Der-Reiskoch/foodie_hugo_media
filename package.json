@@ -4,7 +4,8 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "npx http-server -p 9090"
+    "start": "npx http-server -p 9090",
+    "picker": "tools/image-picker/start.sh"
   },
   "repository": {
     "type": "git",

@@ -17,6 +17,9 @@ npm start
 
 # Run Claude Code
 npm run claude
+
+# Start the local image picker (port 9091+, opens in cmux)
+npm run picker
 ```
 
 ## Architecture
@@ -24,13 +27,14 @@ npm run claude
 - **Static Media Server**: Serves optimized images and assets for Hugo-based food blogs
 - **Node.js**: Uses Node.js 20.19.3 (specified in .nvmrc)
 - **http-server**: Simple HTTP server for local development and static file serving
-- **Apache Configuration**: .htaccess file sets aggressive caching (1 year) for image assets
+- **Apache Configuration**: .htaccess sets aggressive caching (1 year) for image assets and answers everything except `/`, `index.html`, `favicon.ico`, `/media/` and `/logo/` with 404, so repository files and `tools/` are not public on bilder.koch-reis.de
 
 ## Directory Structure
 
 - `media/`: Main media assets organized by content type (e.g., `_kochbuch`, `_newsletter`, `_maps`)
 - `logo/`: Brand logos and visual identity assets
 - `index.html`: Simple redirect to main website
+- `tools/image-picker/`: local image picker (`server.mjs`, `index.html`, `picker.js`, `picker.css`, `start.sh`). It indexes every image in `media/` on each page load and serves the images straight from disk, independent of the offline server on 9090 and of any blog project. Search runs on the file path; alt texts are derived from the filename. The selection is mirrored to `#js-image-picker[data-selection]` for agents. Env: `PICKER_PORT`, `MEDIA_PATH`
 - `.htaccess`: Apache configuration for optimal image caching headers
 
 ## Image Optimization

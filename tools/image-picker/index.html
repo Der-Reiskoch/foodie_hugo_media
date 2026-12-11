@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>Image Picker</title>
+        <link rel="stylesheet" href="/picker.css" />
+    </head>
+    <body>
+        <main class="image-picker-page">
+            <h1>Image Picker</h1>
+            <div id="js-image-picker" class="image-picker" data-selection="[]">
+                <form class="image-picker__form" id="js-image-picker-form">
+                    <p class="image-picker__hint">
+                        Eine Gruppe pro Zeile im Format <code>Label: begriff1, begriff2</code>. Gesucht wird im
+                        Bildpfad, Unterstriche, Bindestriche und Leerzeichen gelten als gleich.
+                    </p>
+                    <textarea id="js-image-picker-groups" name="groups"></textarea>
+                    <p class="image-picker__controls">
+                        <button type="submit" class="image-picker__button">Suchen</button>
+                        <span id="js-image-picker-stats" class="image-picker__hint">Index wird geladen …</span>
+                    </p>
+                </form>
+
+                <div id="js-image-picker-results"></div>
+
+                <div class="image-picker__output">
+                    <h2>Auswahl (alle Gruppen)</h2>
+                    <textarea id="js-image-picker-all" readonly></textarea>
+                    <button type="button" class="image-picker__button is-secondary" data-copy="js-image-picker-all">
+                        Kopieren
+                    </button>
+                </div>
+            </div>
+        </main>
+        <script src="/picker.js"></script>
+    </body>
+</html>
