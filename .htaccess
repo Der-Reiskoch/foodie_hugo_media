@@ -11,3 +11,12 @@
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 </IfModule>
+
+# Nur Bilder, Logos, Favicon und Startseite ausliefern, alles andere 404
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ - [L]
+    RewriteRule ^(index\.html|favicon\.ico)$ - [L]
+    RewriteRule ^(media|logo)/ - [L]
+    RewriteRule ^ - [R=404,L]
+</IfModule>
